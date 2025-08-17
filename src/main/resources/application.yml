@@ -1,0 +1,57 @@
+service:
+  port: 8000
+
+spring:
+  application:
+    name: grafana-kuber-app
+
+#  datasource:
+#    url: ${DB_URL:}
+#    username: ${DB_USER}
+#    password: ${DB_PASSWORD}
+#    driver-class-name: ${DB_CLASS_NAME}
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+#  sql:
+#    init:
+#      mode: ${DB_SQL_INIT}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+  h2:
+    console:
+      enabled: true           # включить web-консоль H2
+      path: /h2-console       # адрес консоли
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    distribution:
+      slo:
+        http.server.requests: 10ms, 50ms, 100ms, 200ms, 300ms, 400ms, 500ms, 600ms, 800ms
+    export:
+      prometheus:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"

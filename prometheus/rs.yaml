@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: grafana-kuber-app-rs-demo
+  labels:
+    app: grafana-kuber-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: grafana-kuber-app
+  template:
+    metadata:
+      labels:
+        app: grafana-kuber-app
+    spec:
+      containers:
+        - name: grafana-kuber-app
+          image: grafana-kuber-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8090

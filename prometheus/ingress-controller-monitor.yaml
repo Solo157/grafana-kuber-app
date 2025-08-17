@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nginx-ingress-monitor
+  labels:
+    app: nginx-ingress
+spec:
+  selector:
+    matchLabels:
+      app: nginx-ingress
+  namespaceSelector:
+    matchNames:
+      - default
+  endpoints:
+    - port: metrics
+      scheme: http
+      path: /metrics
+      scrapeTimeout: 30s
+      honorLabels: true

@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: grafana-kuber-app
+  tag: latest
+  pullPolicy: Never
+
+service:
+  port: 8090
+  targetPort: 8090
+  type: ClusterIP
+
+app:
+  containerPort: 8090
+  healthPath: /user/health
+
+ingress:
+  enabled: true
+  className: nginx
+  host: arch.homework
+  path: /
+  apiPath: /user/api
+
+config:
+  DB_URL: production
+
+database:
+  secretName: grafana-kuber-app-secret
+
+metrics:
+  port: 8091
+  path: /actuator/prometheus
